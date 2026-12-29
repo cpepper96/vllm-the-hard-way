@@ -1,0 +1,17 @@
+# Terraform (commit .terraform.lock.hcl)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfplan
+*.tfvars
+!*.tfvars.example
+
+# Per-instance local state: ssh config, known_hosts
+.lab/
+
+# Credentials
+.env
+
+# Benchmark output copied from the host
+results/

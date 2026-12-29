@@ -1,0 +1,54 @@
+# https://taskfile.dev — `task` lists everything.
+# Tasks only create, reach and remove the GPU host. Everything in the labs
+# themselves, you type in a shell on the host. Each task is a thin wrapper
+# over a script in scripts/, so each script also runs on its own.
+version: '3'
+
+tasks:
+  default:
+    silent: true
+    cmds:
+      - task --list
+
+  capacity:
+    desc: Which Lambda instance types can launch where, right now, with each GPU's memory
+    cmds: [bash scripts/host.sh capacity]
+
+  tf:init:
+    desc: terraform init
+    cmds: [bash scripts/tf.sh init]
+
+  tf:plan:
+    desc: fmt + validate + plan against terraform/terraform.tfvars
+    cmds: [bash scripts/tf.sh plan]
+
+  tf:apply:
+    desc: Apply the saved plan (launches or replaces the GPU instance)
+    cmds: [bash scripts/tf.sh apply]
+
+  tf:destroy:
+    desc: Terminate the GPU instance. Lambda bills until this runs
+    interactive: true
+    cmds: [bash scripts/tf.sh destroy]
+
+  host:connect:
+    desc: 'Write .lab/ssh_config from terraform output and wait for sshd [SSH_KEY=~/.ssh/key, needed once]'
+    cmds: [bash scripts/host.sh connect]
+
+  host:bootstrap:
+    desc: 'One-time host setup: docker group, cache dirs, jq, the vLLM image, host/ and datasets/ to ~/lab'
+    cmds: [bash scripts/host.sh bootstrap]
+
+  host:info:
+    desc: Terraform outputs (IP, instance type, $/hr)
+    cmds: [bash scripts/host.sh info]
+
+  ssh:
+    desc: Open a shell on the GPU host
+    interactive: true
+    cmds: [bash scripts/host.sh ssh]
+
+  tunnel:
+    desc: 'Forward the host''s ports 8000 (vLLM), 3000 (Grafana) and 9090 (Prometheus) to your laptop [TUNNEL_PORTS="8000"]'
+    interactive: true
+    cmds: [bash scripts/host.sh tunnel]

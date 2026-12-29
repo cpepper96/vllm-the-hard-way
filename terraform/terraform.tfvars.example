@@ -1,0 +1,10 @@
+# cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+# `task capacity` shows which regions can launch each instance type right now.
+
+region       = "CHANGE_ME" # e.g. us-east-1
+ssh_key_name = "CHANGE_ME" # the key's name on the Lambda console's SSH keys page
+
+# One 40 GB A100 (~$1.99/hr in December 2026), for the 4-bit Nemotron 3.5 Lightning.
+# gpu_1x_a100, the PCIe version, works too. Changing the type replaces the
+# instance.
+instance_type = "gpu_1x_a100_sxm4"
